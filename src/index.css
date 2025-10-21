@@ -1,13 +1,55 @@
+:root { --nav-height: 67px; --bg: #282c34; }
 body {
-  margin: 0;
+  color: white;
+  overflow: hidden;
+  background-color: var(--bg);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+a { color: white !important; }
+table td { background-color: var(--bg); color: white !important; }
+.App { text-align: center; }
+.vertical-rule { border-right: 1px groove rgb(80, 80, 80); }
+.full-page { height: 100vh; max-width: 100vw !important; }
+.full-page > div { height: 100%; }
+.clickable { cursor: pointer; }
+.music-controls { width: calc(100% - 25px); }
+.music-controls-actual { z-index: 20000; display: flex; background-color: #fff; padding: 0.5rem 1rem; border-radius: 1.5rem; }
+.mimetype { bottom: 1px; right: 1px; /* for the border-right */ background: transparent; font-size: 0.75rem; border: none; }
+.canvas { position: relative; width: 100%; background: transparent; filter: blur(5px) contrast(200%) hue-rotate(45deg) invert(25%) saturate(100%) sepia(10%); height: 500px; }
+.controlholder { background-color: #111; }
+.playing { background-color: #4b5363 !important; }
+tr.clickable { cursor: pointer; }
+.audio-tag { z-index: -10; }
+.flow-play { padding: 0.25rem 0.5rem; }
+.flow-switch { padding: 0.25rem 0.5rem; }
+.flow-volume { padding: 0.2rem; }
+.flow-duration { padding: 0.25rem 1rem; min-width: 400px; display: flex; align-items: center; }
+.flow-duration > span { display: inline-block; margin: 0.25rem 0.5rem; cursor: pointer; }
+.flow-play > span,
+.flow-switch > span,
+.flow-volume > span { display: inline-block; margin: 0.25rem; cursor: pointer; }
+.rangeholder { flex-grow: 1; height: 100%; display: flex; align-items: center; }
+.flow-start-duration { color: black; bottom: -0.75rem; left: 0; }
+.flow-end-duration { color: black; bottom: -0.75rem; right: 0; }
+.flow-volume { display: flex; align-items: center; min-width: 100px; }
+.volume-bar { right: -2.3rem; top: -1rem; width: 60px; }
+input[type=range].progress-bar::-webkit-slider-thumb {
+  background: #111; border: 1px solid #000000; border-radius: 50%; background: #ffffff; cursor: pointer;
+  box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d; /* Add cool effects to your sliders! */
+}
+.texthandler { padding-top: 0; padding-bottom: 0; height: 38px; line-height: 100%; display: table-cell; vertical-align: bottom; font-size: 3rem; }
+.nav-link-active { color: #aaa !important; border-bottom: 3px double #aaa; }
+.alert-container {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1500;
+  width: 300px;
+  height: 100px;
+  display: flex;
+  flex-direction: column-reverse !important;
 }
